@@ -1,0 +1,11 @@
+[project]
+name = "generic"
+version = "0.1.0"
+description = "A domain-free AI agent you turn into a product by swapping its config."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.uv]
+package = false
