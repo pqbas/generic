@@ -1,0 +1,28 @@
+name: pr-size
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  size:
+    if: ${{ !contains(github.event.pull_request.labels.*.name, 'size/exception') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail over 400 changed lines, lockfiles excluded
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          total=$(gh api --paginate "repos/$REPO/pulls/$PR/files" \
+            --jq '.[] | select(.filename | test("(^|/)(uv\\.lock|pnpm-lock\\.yaml)$") | not) | .changes' \
+            | awk '{s+=$1} END {print s+0}')
+          echo "Changed lines (lockfiles excluded): $total"
+          if [ "$total" -gt 400 ]; then
+            echo "::error::PR changes $total lines (limit 400). Split it, or add the size/exception label if only acceptance tests push it over."
+            exit 1
+          fi

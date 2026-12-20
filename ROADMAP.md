@@ -6,7 +6,7 @@ Features en orden de construcción. Cada una enlazará a su issue cuando exista 
 
 Se valida cuando el agente de ventas registra un prospecto en HubSpot conversando por la API.
 
-- [ ] **1. Base del repositorio** (issue pendiente)
+- [x] **1. Base del repositorio** ([#1](https://github.com/pqbas/generic/issues/1))
   - Alcance: dependencias fijas con uv (`exclude-newer`, lock con hashes), ruff, pytest, CI con checks, título de PR y tamaño de PR, `uvx pip-audit`.
   - Listo cuando: `main` corre CI en verde con una prueba trivial.
 - [ ] **2. Configuración del agente** (issue pendiente)
